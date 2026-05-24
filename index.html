@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lehm. — handmade ceramics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe7dc;
+  --ink: #1a1816;
+  --ink-2: #4a4540;
+  --muted: #8a847a;
+  --line: #d6d0c2;
+  --c-red: #c93f3f;
+  --c-blue: #2a4fb8;
+  --c-yellow: #e3b840;
+  --c-mint: #4ab09a;
+  --c-pink: #d97a96;
+  --c-violet: #7a5fb8;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; border: 0; }
+html, body { height: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.25 0'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='0.8'/></svg>"),
+    radial-gradient(ellipse at 20% 10%, rgba(180,170,150,0.18), transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(200,180,150,0.20), transparent 60%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  line-height: 1.55;
+  font-size: 16px;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; cursor: pointer; }
+
+/* paper grain (kept) */
+.grain {
+  position: fixed; inset: 0; z-index: 99999;
+  pointer-events: none; opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.45 0'/></filter><rect width='240' height='240' filter='url(%23g)'/></svg>");
+  background-size: 240px 240px;
+}
+
+/* === NAV === */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 40px;
+  font-family: var(--sans); font-size: 14px;
+  mix-blend-mode: multiply;
+}
+.nav__brand { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.nav__brand em { font-style: italic; color: var(--c-red); }
+.nav__links { display: flex; gap: 28px; }
+.nav__links a { font-weight: 400; color: var(--ink-2); }
+.nav__links a:hover { color: var(--c-red); }
+.nav__cta {
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 9px 16px;
+  background: var(--ink); color: var(--paper);
+  border-radius: 99px;
+}
+@media (max-width: 700px) { .nav__links { display: none; } .nav { padding: 18px 20px; } }
+
+/* === SECTIONS === */
+.section { padding: 120px 40px; max-width: 1280px; margin: 0 auto; position: relative; z-index: 6; }
+@media (max-width: 700px) { .section { padding: 80px 20px; } }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.eyebrow::before { content: "▪"; color: var(--c-red); }
+
+.h-display {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: 0.95; letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.h-display em { font-style: italic; }
+.h-display .red    { color: var(--c-red); }
+.h-display .blue   { color: var(--c-blue); }
+.h-display .yellow { color: var(--c-yellow); }
+.h-display .mint   { color: var(--c-mint); }
+.h-display .pink   { color: var(--c-pink); }
+.h-display .violet { color: var(--c-violet); }
+
+.h-section {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 1.0; letter-spacing: -0.03em;
+  text-wrap: balance; margin-bottom: 40px;
+}
+.h-section em { font-style: italic; }
+
+.lede { font-size: 18px; max-width: 60ch; color: var(--ink-2); line-height: 1.55; }
+
+/* === HERO === */
+.hero { padding-top: 180px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.hero__head { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: stretch; margin-bottom: 56px; }
+@media (max-width: 800px) { .hero__head { grid-template-columns: 1fr; } }
+.hero__title-block { display: flex; flex-direction: column; gap: 28px; }
+.hero__lede { font-family: var(--serif); font-size: 19px; color: var(--ink-2); max-width: 36ch; font-style: italic; }
+.hero__lede::before { content: "—  "; color: var(--c-red); font-style: normal; }
+
+/* Plate image to the right of the title, matched to title height. */
+.hero__plate {
+  align-self: stretch;
+  display: flex; align-items: center; justify-content: flex-end;
+  width: auto;
+  pointer-events: none;
+}
+.hero__plate img {
+  height: 100%;
+  max-height: clamp(280px, 38vw, 560px);
+  width: auto;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+@media (max-width: 800px) { .hero__plate { display: none; } }
+
+.hero__art {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 200px 200px 200px;
+  gap: 20px;
+  margin-top: 40px;
+}
+@media (max-width: 900px) {
+  .hero__art { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 140px); }
+}
+@media (max-width: 500px) {
+  .hero__art { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(8, 120px); gap: 12px; }
+}
+
+/* Each art tile is a collage cell */
+.cell { position: relative; overflow: hidden; border-radius: 16px; }
+.cell--paper {
+  background: var(--paper-2);
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,0.04),
+    1px 1px 0 rgba(0,0,0,0.04),
+    6px 8px 18px rgba(0,0,0,0.05);
+  transform: rotate(-0.6deg);
+}
+.cell--bw {
+  background: linear-gradient(180deg, #2d2a26 0%, #1a1816 100%);
+  color: var(--paper);
+}
+.cell--accent { background: var(--c-yellow); color: var(--ink); }
+.cell--red    { background: var(--c-red); color: var(--paper); }
+.cell--blue   { background: var(--c-blue); color: var(--paper); }
+.cell--mint   { background: var(--c-mint); color: var(--ink); }
+.cell--pink   { background: var(--c-pink); color: var(--ink); }
+.cell--violet { background: var(--c-violet); color: var(--paper); }
+
+.cell__num {
+  position: absolute; top: 14px; left: 16px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.16em; opacity: 0.65;
+}
+.cell__tag {
+  position: absolute; bottom: 14px; left: 16px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.cell__big {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(40px, 5vw, 80px);
+  line-height: 0.9; letter-spacing: -0.02em;
+  position: absolute; bottom: 18px; right: 18px; text-align: right;
+}
+.cell svg { width: 100%; height: 100%; display: block; }
+
+/* === SECTIONS GRID === */
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: start; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; gap: 32px; } }
+
+.services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; }
+@media (max-width: 700px) { .services { grid-template-columns: 1fr; } }
+.svc { background: var(--paper); padding: 40px 32px; transition: background 0.2s; border-radius: 16px; }
+.svc:hover { background: var(--paper-2); }
+.svc__num {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+  color: var(--c-red); margin-bottom: 24px;
+}
+.svc__title {
+  font-family: var(--serif); font-size: 30px; font-weight: 400;
+  margin-bottom: 12px; letter-spacing: -0.02em;
+}
+.svc__title em { font-style: italic; color: var(--c-blue); }
+.svc__desc { color: var(--ink-2); font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+.svc__tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.svc__tags span {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+  padding: 3px 9px; background: var(--paper-2); color: var(--ink-2);
+  text-transform: uppercase;
+}
+
+/* === WORK GRID === */
+.work { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+@media (max-width: 900px) { .work { grid-template-columns: repeat(2, 1fr); } }
+.proj { grid-column: span 2; aspect-ratio: 4/5; position: relative; overflow: hidden; cursor: none; border-radius: 16px; }
+.proj:nth-child(3n+1) { grid-column: span 3; aspect-ratio: 1; }
+.proj:nth-child(4) { grid-column: span 2; }
+.proj__cover { position: absolute; inset: 0; }
+.proj__caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 16px 18px; background: var(--paper); color: var(--ink);
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.proj__caption b { font-family: var(--serif); font-size: 18px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* === STAMP / NOTE === */
+.stamp {
+  font-family: var(--mono); font-size: 11px;
+  padding: 6px 12px; border: 1.5px dashed var(--c-red); color: var(--c-red);
+  text-transform: uppercase; letter-spacing: 0.12em;
+  display: inline-block; transform: rotate(-2deg);
+}
+
+/* === CTA === */
+.cta { text-align: center; padding: 160px 40px; position: relative; z-index: 6; }
+.cta__h {
+  font-family: var(--serif); font-size: clamp(48px, 9vw, 140px);
+  font-weight: 400; line-height: 0.95; letter-spacing: -0.04em;
+  text-wrap: balance; margin-bottom: 24px;
+}
+.cta__h em { font-style: italic; color: var(--c-red); }
+.cta__btn {
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.16em;
+  text-transform: uppercase; padding: 18px 36px;
+  background: var(--ink); color: var(--paper); border-radius: 99px;
+  display: inline-block; margin-top: 24px;
+}
+
+/* === FOOTER === */
+.footer {
+  padding: 60px 40px 40px; max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  font-size: 13px; color: var(--ink-2); position: relative; z-index: 6;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 700px) { .footer { grid-template-columns: 1fr 1fr; } }
+.footer h4 {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 14px; color: var(--ink);
+}
+.footer__brand { font-family: var(--serif); font-size: 24px; }
+.footer__brand em { color: var(--c-red); font-style: italic; }
+.footer a { display: block; padding: 4px 0; }
+.footer a:hover { color: var(--c-red); }
+
+/* === ALWAYS-ON 3D ITEMS ================================================
+   The filter is applied PERMANENTLY in JS (one cloned filter per element)
+   so items always look domed and textured. The filter contains a constant
+   feDistantLight for baseline 3D shading and a mouse-tracking fePointLight
+   for proximity brightness. Source color is layered additively so items
+   never go dark when the mouse is far. The CSS here just sets up a tiny
+   transform lift on hover for tactile feedback. */
+.nav__brand,
+.footer__brand,
+.h-display,
+.h-section,
+.cta__h,
+.svc__title,
+.proj__caption b,
+.cell,
+.proj,
+.svc {
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.cell:not([data-no-fx]):hover, .proj:hover, .svc:hover { transform: translateY(-2px); }
+.svc:hover { background: var(--paper-2); }
+
+/* === VASE HERO TILE ==================================================
+   Three-layer PBR-style setup. The cell opts out of the global 3D filter
+   via [data-no-fx]. Layers (bottom to top):
+     1. .vase__img    — albedo: the visible flat-color vase, no lighting
+     2. .vase__gloss  — a layer whose background is the NORMAL MAP so the
+                        filter can use its luminance as bump height; the
+                        SVG filter pulls in the ROUGHNESS MAP via feImage
+                        and uses (1 - roughness) as a spec-permission mask.
+                        The filter drops SourceGraphic from the merge so
+                        the normal map itself isn't visible — only the
+                        mouse-driven specular highlight is painted. */
+.cell--vase {
+  background:
+    radial-gradient(ellipse at 50% 65%, #b9b3ad 0%, #8a8580 100%);
+  overflow: hidden;
+}
+.cell--plate {
+  background: #1d4b2d;
+  overflow: hidden;
+}
+.plate__img {
+  position: absolute;
+  inset: 4% 8% 4% 8%;
+  width: 84%; height: 92%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+.vase__img,
+.vase__gloss {
+  position: absolute;
+  /* Inset so the vase sits with breathing room, like the source images */
+  inset: 4% 8% 4% 8%;
+  width: 84%; height: 92%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.vase__img {
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+/* The gloss div is no longer needed for the highlight — the filter is
+   now applied to the albedo image itself and multiplies its colors.
+   Hidden but kept so the data-fx hook still binds. */
+.vase__gloss { display: none; }
+
+/* Prevent text selection on 3D items so the blue highlight doesn't appear */
+.h-display,
+.h-section,
+.cta__h,
+.svc__title, .svc__desc, .svc__num,
+.cell__big, .cell__tag, .cell__num,
+.proj__caption b, .proj__caption span,
+.cell, .proj, .svc,
+.nav__cta, .cta__btn, button {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.h-display::selection, .h-section::selection, .cta__h::selection,
+.svc__title::selection, .svc__desc::selection, .svc__num::selection,
+.cell__big::selection, .cell__tag::selection, .cell__num::selection,
+.proj__caption b::selection, .proj__caption span::selection,
+.cell::selection, .proj::selection, .svc::selection { background: transparent; }
+
+/* === MOBILE FIXES =================================================
+   1. The SVG specularLighting+turbulence stack is murder on mobile GPUs
+      (Safari iOS in particular often fails it entirely — elements render
+      black or vanish). Disable the 3D filter on touch / small screens.
+   2. Re-allow text selection on mobile (no hover-effect to clash with).
+   3. Loosen the hero art grid for narrow phones. */
+@media (hover: none), (max-width: 700px) {
+  .nav__brand, .footer__brand,
+  .h-display, .h-section, .cta__h,
+  .svc__title, .svc__desc, .svc__num,
+  .cell__big, .cell__tag, .cell__num,
+  .proj__caption b, .proj__caption span,
+  .cell, .proj, .svc,
+  .nav__cta, .cta__btn, button {
+    filter: none !important;
+    -webkit-user-select: auto;
+    user-select: auto;
+  }
+  .cell, .proj, .svc, .nav__cta, .cta__btn { cursor: pointer; }
+  /* hide the heavy grain on mobile to keep paint fast */
+  .grain { opacity: 0.35; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" id="filter-defs">
+  <!-- ========= 3D LIGHTING FILTER TEMPLATES =========
+       Each target element gets a CLONE of one of these templates with a
+       unique id. The clone is appended into this <svg> and assigned to
+       the element via inline `filter: url(#...)`. The .mouse-light nodes
+       are then updated by JS each rAF so the highlight follows the mouse
+       in that element's local coordinates. -->
+
+  <filter id="puffy3d-text-tpl" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="linearRGB">
+    <!-- MACRO heightmap: smooth dome from the letter alpha -->
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="domeHeight"/>
+
+    <!-- DOME mouse-tracking light — single specular pass
+         (noise/turbulence pass removed for GPU savings) -->
+    <feSpecularLighting in="domeHeight" surfaceScale="7"
+        specularConstant="2.0" specularExponent="14"
+        lighting-color="#ffffff" result="domeMouse">
+      <fePointLight class="mouse-light" x="-9999" y="-9999" z="250"/>
+    </feSpecularLighting>
+    <feComposite in="domeMouse" in2="SourceAlpha" operator="in" result="specSum"/>
+
+    <!-- Color-preserving brightening: multiply source by spec intensity
+         so lit areas get a brighter version of their own color, not white. -->
+    <feComposite in="SourceGraphic" in2="specSum" operator="arithmetic"
+        k1="1.6" k2="0" k3="0" k4="0" result="colored_brighten"/>
+    <!-- Dim white spec on top so BLACK/dark text still shows the effect. -->
+    <feComponentTransfer in="specSum" result="whiteGlow">
+      <feFuncA type="linear" slope="0.07"/>
+    </feComponentTransfer>
+
+    <feMerge>
+      <feMergeNode in="SourceGraphic"/>
+      <feMergeNode in="colored_brighten"/>
+      <feMergeNode in="whiteGlow"/>
+    </feMerge>
+  </filter>
+
+  <filter id="puffy3d-card-tpl" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="linearRGB">
+    <!-- MACRO heightmap: pillow dome from eroded + blurred alpha -->
+    <feMorphology in="SourceAlpha" operator="erode" radius="12" result="eroded"/>
+    <feGaussianBlur in="eroded" stdDeviation="22" result="domeHeight"/>
+
+    <!-- DOME mouse-tracking light — single specular pass
+         (noise/turbulence pass removed for GPU savings) -->
+    <feSpecularLighting in="domeHeight" surfaceScale="14"
+        specularConstant="1.5" specularExponent="18"
+        lighting-color="#ffffff" result="domeMouse">
+      <fePointLight class="mouse-light" x="-9999" y="-9999" z="400"/>
+    </feSpecularLighting>
+    <feComposite in="domeMouse" in2="SourceAlpha" operator="in" result="specSum"/>
+
+    <!-- Color-preserving brightening -->
+    <feComposite in="SourceGraphic" in2="specSum" operator="arithmetic"
+        k1="1.6" k2="0" k3="0" k4="0" result="colored_brighten"/>
+
+    <feMerge>
+      <feMergeNode in="SourceGraphic"/>
+      <feMergeNode in="colored_brighten"/>
+    </feMerge>
+  </filter>
+
+  <!-- VASE-PBR filter =================================================
+       This filter is applied to the ALBEDO image directly (not a separate
+       gloss overlay). It builds a specular intensity from the silhouette
+       dome + a mouse-tracked light, then BRIGHTENS the source colors by
+       that intensity — multiplicatively, like real PBR. The math:
+         lit = albedo + (albedo * spec)
+       so a red pixel under bright light becomes brighter red, not white.
+       Implemented as feComposite arithmetic: k1=albedo*spec, k2=albedo. -->
+  <filter id="puffy3d-vase-tpl" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <!-- Smooth pillow-dome heightmap from silhouette. Cascade three
+         small blurs instead of one huge blur — large stdDeviation blurs
+         get downsampled by the browser and look pixelated. -->
+    <feMorphology in="SourceAlpha" operator="erode" radius="12" result="erodedAlpha"/>
+    <feGaussianBlur in="erodedAlpha" stdDeviation="18" result="blur1"/>
+    <feGaussianBlur in="blur1" stdDeviation="18" result="smoothHeight"/>
+
+    <!-- Bright point light with broad/soft falloff (matches Blender's
+         Power=993 + Exposure=2.674 + Soft Falloff). Higher z = gentler
+         falloff; lower exponent = broader spread; higher specularConstant
+         = the high Blender Power. 5x larger radius via much higher z. -->
+    <feSpecularLighting in="smoothHeight" surfaceScale="40"
+        specularConstant="2.2" specularExponent="18"
+        lighting-color="#ffffff" result="rawSpec">
+      <fePointLight class="mouse-light" x="-9999" y="-9999" z="475"/>
+    </feSpecularLighting>
+    <feComposite in="rawSpec" in2="SourceAlpha" operator="in" result="spec"/>
+
+    <!-- Multiply albedo by spec intensity (k1=1: multiplies the two)
+         → brightening that preserves the original color. -->
+    <feComposite in="SourceGraphic" in2="spec" operator="arithmetic"
+        k1="1.2" k2="0" k3="0" k4="0" result="colored_brighten"/>
+
+    <!-- Final = original + colored_brighten (additive: keeps original
+         colors visible everywhere, adds saturated brightening where the
+         spec hits, naturally limited because the bright zone is colored
+         by the underlying albedo, not by white). -->
+    <feMerge>
+      <feMergeNode in="SourceGraphic"/>
+      <feMergeNode in="colored_brighten"/>
+    </feMerge>
+  </filter>
+
+  <!-- PLATE-PBR filter ================================================
+       Same Blender-style soft point spec as the vase. Distinct id so
+       JS can clone it per-element and animate the light independently. -->
+  <filter id="puffy3d-plate-tpl" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="erode" radius="12" result="erodedAlpha"/>
+    <feGaussianBlur in="erodedAlpha" stdDeviation="18" result="blur1"/>
+    <feGaussianBlur in="blur1" stdDeviation="18" result="smoothHeight"/>
+
+    <feSpecularLighting in="smoothHeight" surfaceScale="40"
+        specularConstant="2.2" specularExponent="18"
+        lighting-color="#ffffff" result="rawSpec">
+      <fePointLight class="mouse-light" x="-9999" y="-9999" z="475"/>
+    </feSpecularLighting>
+    <feComposite in="rawSpec" in2="SourceAlpha" operator="in" result="spec"/>
+    <feComposite in="SourceGraphic" in2="spec" operator="arithmetic"
+        k1="1.2" k2="0" k3="0" k4="0" result="colored_brighten"/>
+    <feMerge>
+      <feMergeNode in="SourceGraphic"/>
+      <feMergeNode in="colored_brighten"/>
+    </feMerge>
+  </filter>
+</svg>
+
+<nav class="nav">
+  <a class="nav__brand" href="#top">lehm<em>.</em></a>
+  <div class="nav__links">
+    <a href="#shop">shop</a>
+    <a href="#collections">collections</a>
+    <a href="#about">about</a>
+    <a href="#contact">visit</a>
+  </div>
+  <a class="nav__cta" href="#shop">shop →</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="section hero" id="top">
+  <div class="hero__head">
+    <div class="hero__title-block">
+      <div class="eyebrow">Atelier · est. 2018 · Buchholz</div>
+      <h1 class="h-display">
+        <span class="red">Made</span> <em>by</em><br>
+        <em class="blue">hand,</em><br>
+        <span class="mint">for</span> the <em class="yellow">table</em>.
+      </h1>
+      <p class="hero__lede">
+        Small-batch stoneware and porcelain wares, thrown and glazed in a quiet studio
+        north of Hamburg. Plates, mugs, vases — <em>made to be used, not displayed.</em>
+      </p>
+    </div>
+    <div class="hero__plate" aria-hidden="true">
+      <img src="assets/plate-albedo.png" alt="" draggable="false" data-fx="plate" />
+    </div>
+  </div>
+
+  <div class="hero__art">
+    <!-- Tile 1 — hand-painted ceramic vase (PBR-lit on hover) -->
+    <div class="cell cell--vase" data-no-fx style="grid-column: span 4; grid-row: span 2;">
+      <span class="cell__num" style="color: rgba(0,0,0,0.5); z-index: 2;">01 / vessel · no.04</span>
+      <img class="vase__img" src="assets/vase-albedo.png?v=2" alt="Hand-painted ceramic vase with marbled glaze" draggable="false" data-fx="vase" />
+      <div class="cell__tag" style="color: rgba(0,0,0,0.6); z-index: 2;">stoneware · hand-glazed</div>
+    </div>
+
+    <!-- Tile 2 -->
+    <div class="cell cell--accent" style="grid-column: span 3;">
+      <span class="cell__num">02</span>
+      <div class="cell__big">wheel-thrown<br><em>each one</em></div>
+    </div>
+
+    <!-- Tile 3 -->
+    <div class="cell cell--blue" style="grid-column: span 5;">
+      <span class="cell__num">03 / our work</span>
+      <svg viewBox="0 0 500 200" style="position:absolute; inset:0;">
+        <path d="M20 120 Q80 60 140 100 T260 90 T380 110 T480 80" stroke="#f4f1ea" stroke-width="2" fill="none"/>
+        <circle cx="80" cy="86" r="4" fill="#e3b840"/>
+        <circle cx="200" cy="92" r="4" fill="#e3b840"/>
+        <circle cx="320" cy="100" r="4" fill="#e3b840"/>
+        <circle cx="440" cy="88" r="4" fill="#e3b840"/>
+      </svg>
+      <div class="cell__big" style="color:var(--paper);">clay · fire ·<br><em>patience</em></div>
+    </div>
+
+    <!-- Tile 4 -->
+    <div class="cell cell--mint" style="grid-column: span 3;">
+      <span class="cell__num">04</span>
+      <svg viewBox="0 0 240 200" style="position:absolute; inset:0;">
+        <circle cx="120" cy="100" r="60" fill="none" stroke="#1a1816" stroke-width="2"/>
+        <circle cx="120" cy="100" r="32" fill="#1a1816"/>
+        <circle cx="120" cy="100" r="10" fill="#f4f1ea"/>
+      </svg>
+      <div class="cell__tag">no two alike</div>
+    </div>
+
+    <!-- Tile 5 -->
+    <div class="cell cell--paper" style="grid-column: span 3;">
+      <span class="cell__num">05</span>
+      <svg viewBox="0 0 240 200" style="position:absolute; inset:0;">
+        <g fill="none" stroke="#1a1816" stroke-width="1.5">
+          <path d="M20 160 L 60 80 L 100 160"/>
+          <path d="M100 160 L 140 80 L 180 160"/>
+          <path d="M180 160 L 220 80 L 260 160"/>
+        </g>
+        <rect x="20" y="160" width="220" height="20" fill="#c93f3f"/>
+      </svg>
+      <div class="cell__tag">fired since 2018</div>
+    </div>
+
+    <!-- Tile 6 -->
+    <div class="cell cell--red" style="grid-column: span 3;">
+      <div class="cell__big" style="color:var(--paper);">shop<br><em>↓</em></div>
+    </div>
+
+    <!-- Tile 7 -->
+    <div class="cell cell--bw" style="grid-column: span 3;">
+      <span class="cell__num" style="color:rgba(244,241,234,0.6)">07 / a note</span>
+      <p style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:var(--serif); font-style:italic; font-size:24px; line-height:1.3; padding: 0 24px; text-align:center; color: var(--paper);">
+        "Use them.<br>That's the point."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COLLECTIONS ===== -->
+<section class="section" id="collections">
+  <div class="split">
+    <div>
+      <div class="eyebrow">002 / collections</div>
+      <h2 class="h-section">Four <em style="color:var(--c-red)">categories</em>, made to live together.</h2>
+      <p class="lede">Vessels, tableware, drinkware, one-offs. Each piece is thrown on the wheel and finished by hand — small variations are the work, not the flaw.</p>
+      <span class="stamp" style="margin-top:32px;">Hand made · 2026</span>
+    </div>
+    <div class="services">
+      <div class="svc">
+        <div class="svc__num">— 01</div>
+        <h3 class="svc__title">Vessels <em>&amp; vases</em></h3>
+        <p class="svc__desc">Tall throats, fat bellies, narrow necks. From stem holders to floor pieces — each glazed in a single firing.</p>
+        <div class="svc__tags"><span>Stoneware</span><span>Glazed</span><span>One-off</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc__num">— 02</div>
+        <h3 class="svc__title">Plates <em>&amp; bowls</em></h3>
+        <p class="svc__desc">Dinner plates, side plates, pasta bowls, soup bowls. Stackable, dishwasher-safe, made to be in rotation.</p>
+        <div class="svc__tags"><span>Porcelain</span><span>Botanical</span><span>Sets</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc__num">— 03</div>
+        <h3 class="svc__title">Mugs <em>&amp; cups</em></h3>
+        <p class="svc__desc">Coffee mugs, espresso cups, tumblers. Thumb-rests pressed in by hand. Each comes a touch different.</p>
+        <div class="svc__tags"><span>Stoneware</span><span>Matte</span><span>Glossy</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc__num">— 04</div>
+        <h3 class="svc__title">One-of-a-<em>kind</em></h3>
+        <p class="svc__desc">Experiments, mis-fires, kiln gifts. Limited pieces released in small drops — first come, first served.</p>
+        <div class="svc__tags"><span>Limited</span><span>Numbered</span><span>Signed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section class="section" id="shop">
+  <div class="eyebrow">003 / shop the pieces</div>
+  <h2 class="h-section">Currently <em style="color:var(--c-blue)">in&nbsp;stock</em>.</h2>
+
+  <div class="work">
+    <div class="proj">
+      <div class="proj__cover cell cell--red">
+        <svg viewBox="0 0 400 400" style="position:absolute;inset:0;">
+          <rect width="400" height="400" fill="#c93f3f"/>
+          <ellipse cx="200" cy="220" rx="110" ry="36" fill="#1a1816"/>
+          <ellipse cx="200" cy="212" rx="110" ry="32" fill="#f4f1ea"/>
+          <ellipse cx="200" cy="212" rx="96" ry="24" fill="#1a1816" opacity="0.15"/>
+          <rect x="95" y="212" width="210" height="110" fill="#f4f1ea"/>
+          <path d="M95 322 Q200 348 305 322" fill="#f4f1ea"/>
+        </svg>
+      </div>
+      <div class="proj__caption"><span>Bowl no.07 · €68</span> <b>Salt bowl</b></div>
+    </div>
+    <div class="proj">
+      <div class="proj__cover cell cell--mint">
+        <svg viewBox="0 0 240 300" style="position:absolute;inset:0;">
+          <rect width="240" height="300" fill="#4ab09a"/>
+          <path d="M70 80 Q120 60 170 80 L 170 230 Q120 250 70 230 Z" fill="#f4f1ea"/>
+          <path d="M170 110 Q210 120 210 160 Q210 200 170 210" fill="none" stroke="#f4f1ea" stroke-width="10"/>
+          <ellipse cx="120" cy="82" rx="50" ry="8" fill="#1a1816" opacity="0.25"/>
+        </svg>
+      </div>
+      <div class="proj__caption"><span>Mug no.12 · €42</span> <b>Morning mug</b></div>
+    </div>
+    <div class="proj">
+      <div class="proj__cover cell cell--bw">
+        <svg viewBox="0 0 240 300" style="position:absolute;inset:0;">
+          <rect width="240" height="300" fill="#1a1816"/>
+          <ellipse cx="120" cy="150" rx="90" ry="90" fill="#f4f1ea"/>
+          <ellipse cx="120" cy="150" rx="90" ry="18" fill="#1a1816" opacity="0.3"/>
+          <text x="120" y="275" text-anchor="middle" font-family="Fraunces" font-size="14" font-style="italic" fill="#f4f1ea">no.04</text>
+        </svg>
+      </div>
+      <div class="proj__caption"><span>Plate no.04 · €54</span> <b>Dinner plate</b></div>
+    </div>
+    <div class="proj">
+      <div class="proj__cover cell cell--accent">
+        <svg viewBox="0 0 400 400" style="position:absolute;inset:0;">
+          <rect width="400" height="400" fill="#e3b840"/>
+          <path d="M150 100 Q170 90 200 90 Q230 90 250 100 L 260 280 Q230 305 200 305 Q170 305 140 280 Z" fill="#f4f1ea"/>
+          <ellipse cx="200" cy="100" rx="50" ry="12" fill="#1a1816"/>
+          <ellipse cx="200" cy="98" rx="50" ry="10" fill="#e3b840"/>
+          <path d="M180 140 Q200 130 220 140" stroke="#1a1816" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="proj__caption"><span>Vase no.09 · €124</span> <b>Stem vase</b></div>
+    </div>
+    <div class="proj">
+      <div class="proj__cover cell cell--violet">
+        <svg viewBox="0 0 240 300" style="position:absolute;inset:0;">
+          <rect width="240" height="300" fill="#7a5fb8"/>
+          <ellipse cx="120" cy="160" rx="80" ry="28" fill="#1a1816"/>
+          <ellipse cx="120" cy="154" rx="80" ry="24" fill="#f4f1ea"/>
+          <ellipse cx="120" cy="154" rx="68" ry="16" fill="#1a1816" opacity="0.18"/>
+          <rect x="40" y="154" width="160" height="60" fill="#f4f1ea"/>
+          <path d="M40 214 Q120 232 200 214" fill="#f4f1ea"/>
+        </svg>
+      </div>
+      <div class="proj__caption"><span>Bowl no.03 · €58</span> <b>Pasta bowl</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="split">
+    <div>
+      <div class="eyebrow">004 / the maker</div>
+      <h2 class="h-section">Made by <em style="color:var(--c-red)">hand</em>.</h2>
+    </div>
+    <div>
+      <p style="font-family:var(--serif); font-size: clamp(22px, 2.5vw, 32px); line-height: 1.4; color: var(--ink-2); max-width: 60ch;">
+        lehm is a one-person atelier run by <em>Ali Mansour</em>, working from a small studio
+        north of Hamburg. Each piece is thrown on the wheel, trimmed by hand and glazed in
+        small batches — one firing per kiln-load, no production line. <span style="color:var(--c-red)">Numbered, signed, made to be used.</span>
+      </p>
+      <div style="display:flex; gap:40px; margin-top:48px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px;">
+        <div><div style="color:var(--muted); margin-bottom:4px;">EST.</div><div style="font-family: var(--serif); font-size: 28px;">2018</div></div>
+        <div><div style="color:var(--muted); margin-bottom:4px;">PIECES / YR</div><div style="font-family: var(--serif); font-size: 28px;">≈ 320</div></div>
+        <div><div style="color:var(--muted); margin-bottom:4px;">SHIPS TO</div><div style="font-family: var(--serif); font-size: 28px;">DE · EU · UK</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="contact">
+  <div class="eyebrow" style="justify-content:center;">005 / visit the studio</div>
+  <h2 class="cta__h">
+    Come see <em>them</em><br>
+    in person?
+  </h2>
+  <p class="lede" style="margin: 0 auto;">Open studio every first Saturday of the month, 11–16h. Or drop a line — we ship across Europe.</p>
+  <a class="cta__btn" href="#shop">shop the collection →</a>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div>
+    <div class="footer__brand">lehm<em>.</em></div>
+    <p style="margin-top: 12px; max-width: 28ch;">Small-batch ceramics for the everyday table. Thrown, trimmed and glazed by hand.</p>
+  </div>
+  <div>
+    <h4>Shop</h4>
+    <a href="#shop">Current stock</a>
+    <a href="#collections">Collections</a>
+    <a href="#about">About</a>
+  </div>
+  <div>
+    <h4>Visit</h4>
+    <a href="#contact">Open studio</a>
+    <a href="#">Buchholz · 1st Sat / month</a>
+  </div>
+  <div>
+    <h4>—</h4>
+    <p style="font-size: 12px; color: var(--muted);">© 2026 lehm.<br>made by hand</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script>
+/* ───────── ALWAYS-ON 3D LIGHTING ─────────
+   Strategy:
+     1. Clone the SVG filter template once per target element, give it a
+        unique id, and assign it to the element. Each element thus has its
+        OWN filter, with its OWN .mouse-light node.
+     2. Track global mouse position. Each rAF, for every tracked element,
+        compute the cursor position in that element's local coordinates
+        and write it onto the element's mouse-light node.
+     3. Because fePointLight falls off with inverse square, elements far
+        from the cursor stay dim while elements near it brighten — but
+        every element still has the constant feDistantLight ambient pass,
+        so nothing ever looks flat or fully dark. */
+(function() {
+  // Skip the heavy filter pipeline on touch/small devices — SVG
+  // specular+turbulence is unreliable on iOS Safari and tanks paint.
+  const isMobile = window.matchMedia('(hover: none)').matches || window.innerWidth < 760;
+  if (isMobile) return;
+
+  const TEXT_SEL = '.nav__brand, .footer__brand, .h-display, .h-section, .cta__h, .svc__title';
+  const CARD_SEL = '.cell:not([data-no-fx]), .proj, .svc, .nav__cta, .cta__btn';
+  const GLOSS_SEL = '[data-fx="vase"]';
+  const PLATE_SEL = '[data-fx="plate"]';
+
+  const svgDefs = document.getElementById('filter-defs');
+  const textTpl = document.getElementById('puffy3d-text-tpl');
+  const cardTpl = document.getElementById('puffy3d-card-tpl');
+  const glossTpl = document.getElementById('puffy3d-vase-tpl');
+  const plateTpl = document.getElementById('puffy3d-plate-tpl');
+  if (!svgDefs || !textTpl || !cardTpl) return;
+
+  const tracked = [];
+  let counter = 0;
+
+  function apply(el, tpl, kind) {
+    const clone = tpl.cloneNode(true);
+    const id = 'pf-' + kind + '-' + (counter++);
+    clone.id = id;
+    svgDefs.appendChild(clone);
+    const filterUrl = 'url(#' + id + ')';
+    const lights = clone.querySelectorAll('.mouse-light');
+    // Start with filter OFF — IntersectionObserver below will enable it
+    // when the element first scrolls into view.
+    tracked.push({ el: el, kind: kind, lights: lights, filterUrl: filterUrl, visible: false });
+  }
+
+  document.querySelectorAll(TEXT_SEL).forEach(el => apply(el, textTpl, 'text'));
+  document.querySelectorAll(CARD_SEL).forEach(el => apply(el, cardTpl, 'card'));
+  if (glossTpl) document.querySelectorAll(GLOSS_SEL).forEach(el => apply(el, glossTpl, 'gloss'));
+  if (plateTpl) document.querySelectorAll(PLATE_SEL).forEach(el => apply(el, plateTpl, 'plate'));
+
+  /* IntersectionObserver — only the elements currently in (or near) the
+     viewport get their `filter` set. Offscreen elements have their filter
+     cleared so the browser does no spec-lighting work for them. The
+     rootMargin gives a generous buffer so the filter is already applied
+     before the element actually enters the visible area. */
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const rec = tracked.find(t => t.el === e.target);
+      if (!rec) continue;
+      if (e.isIntersecting) {
+        if (!rec.visible) {
+          rec.el.style.filter = rec.filterUrl;
+          rec.visible = true;
+          rec.rect = rec.el.getBoundingClientRect();
+          dirty = true;
+        }
+      } else {
+        if (rec.visible) {
+          rec.el.style.filter = '';
+          rec.visible = false;
+          rec.rect = null;
+        }
+      }
+    }
+  }, { rootMargin: '200px 0px 200px 0px', threshold: 0 });
+  tracked.forEach(t => observer.observe(t.el));
+
+  // Rect cache — refreshed only on scroll/resize, not on every mousemove.
+  // getBoundingClientRect forces a layout flush, so calling it N times per
+  // frame is one of the biggest hidden costs.
+  function refreshRects() {
+    for (let i = 0; i < tracked.length; i++) {
+      const t = tracked[i];
+      if (t.visible) t.rect = t.el.getBoundingClientRect();
+    }
+  }
+
+  let mx = window.innerWidth * 0.5;
+  let my = window.innerHeight * 0.5;
+  let dirty = true;
+
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY; dirty = true;
+  });
+  // On scroll: rAF-throttled refresh of cached rects + light positions.
+  // Filters stay active during scroll — we just keep the cached rects
+  // and the light coords in sync with the new viewport positions.
+  let scrollPending = false;
+  window.addEventListener('scroll', () => {
+    if (scrollPending) return;
+    scrollPending = true;
+    requestAnimationFrame(() => {
+      scrollPending = false;
+      refreshRects();
+      updateLights();
+    });
+  }, { passive: true });
+  window.addEventListener('resize', () => { refreshRects(); updateLights(); });
+
+  // Extracted from `tick` so the scroll-end handler can refresh light
+  // positions synchronously before the browser repaints with restored
+  // filters. Without this, restored filters render with the old (pre-
+  // scroll) light coords for one frame and the user has to wiggle the
+  // mouse to nudge the rAF tick into picking up the new positions.
+  function updateLights() {
+    const PROX_R = 750;
+    const PROX_R2 = PROX_R * PROX_R;
+    for (let i = 0; i < tracked.length; i++) {
+      const t = tracked[i];
+      if (!t.visible) continue;
+      const r = t.rect;
+      if (!r) continue;
+      const dx = mx < r.left ? r.left - mx : (mx > r.right ? mx - r.right : 0);
+      const dy = my < r.top ? r.top - my : (my > r.bottom ? my - r.bottom : 0);
+      const inRange = (dx * dx + dy * dy) < PROX_R2;
+      if (!inRange) {
+        if (t.lit !== false) {
+          for (let j = 0; j < t.lights.length; j++) {
+            const L = t.lights[j];
+            L.setAttribute('x', -99999);
+            L.setAttribute('y', -99999);
+          }
+          t.lit = false;
+        }
+        continue;
+      }
+      const lx = mx - r.left;
+      const ly = my - r.top;
+      for (let j = 0; j < t.lights.length; j++) {
+        const L = t.lights[j];
+        L.setAttribute('x', lx);
+        L.setAttribute('y', ly);
+      }
+      t.lit = true;
+    }
+  }
+
+  function tick() {
+    if (dirty) {
+      dirty = false;
+      updateLights();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>
